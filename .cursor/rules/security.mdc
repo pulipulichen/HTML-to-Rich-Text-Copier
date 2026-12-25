@@ -1,0 +1,11 @@
+---
+description: Treat pasted HTML as untrusted input
+alwaysApply: true
+---
+
+# Security rules
+
+- Never execute scripts or event handlers from pasted HTML.
+- Sanitize before preview and clipboard export.
+- Reject unsafe URL schemes such as `javascript:`.
+- Keep the preview isolated from the application UI.

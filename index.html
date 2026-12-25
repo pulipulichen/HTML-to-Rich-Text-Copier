@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML to Rich Text Copier</title>
+    <meta name="description" content="Paste HTML, inspect extracted text and images, then copy the result as rich text.">
+    <meta name="theme-color" content="#1d2c4d">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="msapplication-TileColor" content="#1d2c4d">
+    <meta name="msapplication-TileImage" content="assets/favicon/favicon.png">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32.png">
+    <link rel="icon" type="image/png" href="assets/favicon/favicon.png">
+    <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png">
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="brand">
+            <img src="assets/favicon/icon-192.png" alt="" width="40" height="40">
+            <div>
+                <h1 data-i18n="appTitle">HTML to Rich Text Copier</h1>
+                <p data-i18n="appSubtitle">Paste an HTML fragment, analyze it, preview the result, and copy rich text.</p>
+            </div>
+        </div>
+        <div class="header-actions">
+            <a href="rules/" data-i18n="rulesLink">Project rules</a>
+            <label>
+                <span data-i18n="languageLabel">Language</span>
+                <select id="language-select"></select>
+            </label>
+        </div>
+    </header>
+
+    <main class="app-main">
+        <div class="toolbar">
+            <button id="analyze-btn" class="btn-primary" type="button" data-i18n="analyze">Analyze</button>
+            <button id="copy-btn" class="btn-accent" type="button" data-i18n="copyRichText">Copy Rich Text</button>
+            <button id="demo-btn" class="btn-ghost" type="button" data-i18n="loadDemo">Load demo</button>
+            <button id="clear-btn" class="btn-ghost" type="button" data-i18n="clear">Clear</button>
+        </div>
+
+        <section class="stats" aria-live="polite">
+            <div class="stat">
+                <strong id="stat-text-blocks">0</strong>
+                <span data-i18n="textBlocks">Text blocks</span>
+            </div>
+            <div class="stat">
+                <strong id="stat-images">0</strong>
+                <span data-i18n="images">Images</span>
+            </div>
+            <div class="stat">
+                <strong id="stat-warnings">0</strong>
+                <span data-i18n="warnings">Warnings</span>
+            </div>
+        </section>
+
+        <div class="workspace">
+            <section class="panel">
+                <h2 data-i18n="htmlInput">HTML input</h2>
+                <textarea id="html-input" data-i18n-placeholder="htmlPlaceholder" placeholder="Paste a complete HTML fragment or document here..."></textarea>
+            </section>
+
+            <section class="panel">
+                <h2 data-i18n="analysisTitle">Extracted content</h2>
+                <div id="analysis-list" class="analysis-list"></div>
+                <ul id="warning-list" class="warning-list" hidden></ul>
+            </section>
+
+            <section class="panel">
+                <h2 data-i18n="previewTitle">Preview</h2>
+                <div class="preview-wrap">
+                    <p id="preview-empty" class="empty-state" data-i18n="emptyPreview">The sanitized preview will appear here.</p>
+                    <iframe id="preview-frame" class="preview-frame" title="Preview" sandbox="allow-same-origin" hidden></iframe>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="app-footer">
+        <p data-i18n="installHint">You can install this tool as an app from the browser menu.</p>
+        <p data-i18n="offlineReady">The app shell is available offline after the first visit.</p>
+    </footer>
+
+    <div id="message-box" role="status" aria-live="polite"></div>
+
+    <script src="scripts/modules/i18n/en.js"></script>
+    <script src="scripts/modules/i18n/zh-TW.js"></script>
+    <script src="scripts/modules/i18n.js"></script>
+    <script src="scripts/utils/urls.js"></script>
+    <script src="scripts/utils/srcset.js"></script>
+    <script src="scripts/core/sanitize.js"></script>
+    <script src="scripts/core/analyze.js"></script>
+    <script src="scripts/core/demo.js"></script>
+    <script src="scripts/services/clipboard.js"></script>
+    <script src="scripts/ui/toast.js"></script>
+    <script src="scripts/ui/render.js"></script>
+    <script src="scripts/app.js"></script>
+    <script src="scripts/pwa/register-sw.js"></script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project rules · HTML-to-Rich-Text-Copier</title>
+    <link rel="stylesheet" href="rules.css">
+</head>
+<body>
+    <header>
+        <a href="../">Open the tool</a>
+        <a href="zh-tw.html">繁體中文</a>
+    </header>
+    <main>
+        <h1>HTML-to-Rich-Text-Copier project rules</h1>
+<p>These rules are the canonical public reference for how this tool parses HTML, sanitizes untrusted content, copies rich text, and publishes updates.</p>
+<h2 id="1-purpose">1. Purpose</h2>
+<p>HTML-to-Rich-Text-Copier converts a pasted HTML fragment or document into clipboard-ready rich text. Users paste HTML, analyze it, inspect extracted text and images, preview the sanitized result, and copy it for editors such as Google Docs or email.</p>
+<h2 id="2-parsing-rules">2. Parsing rules</h2>
+<ul><li>Parse HTML with the browser DOM. Do not depend on source-site CSS class names.</li><li>Accept both HTML fragments and full HTML documents.</li><li>Preserve meaningful reading order for headings, paragraphs, lists, tables, links, emphasis, and line breaks.</li><li>Detect images in <code>img</code> and <code>picture</code> structures.</li><li>Resolve image URLs with fallbacks: lazy-load attributes such as <code>data-src</code> and <code>data-srcset</code>, then <code>src</code>, <code>srcset</code>, and <code>picture &gt; source[srcset]</code>.</li><li>Keep useful image attributes such as alternative text and dimensions when they are present.</li></ul>
+<h2 id="3-security-rules">3. Security rules</h2>
+<p>Pasted HTML is untrusted input.</p>
+<ul><li>Do not execute scripts or embedded active content.</li><li>Remove event-handler attributes such as <code>onclick</code> and <code>onerror</code>.</li><li>Allow only safe URL schemes for links and images. Reject <code>javascript:</code> and similar unsafe URLs.</li><li>Render the preview in an isolated iframe without script permission.</li><li>Sanitize content before preview and clipboard export.</li></ul>
+<h2 id="4-clipboard-rules">4. Clipboard rules</h2>
+<ul><li>Copy only after an explicit user action.</li><li>Write both <code>text/html</code> and <code>text/plain</code> when the browser supports it.</li><li>Report unsupported browsers and permission failures with a clear message.</li><li>Remote image URLs may remain externally referenced. Destination editors are not guaranteed to fetch or embed those images.</li></ul>
+<h2 id="5-pwa-rules">5. PWA rules</h2>
+<ul><li>The installable app uses <code>assets/icon.png</code> as the source artwork for generated icons.</li><li>The Web App Manifest provides name, short name, start URL, standalone display, theme color, background color, and both standard and maskable icons.</li><li>The Service Worker caches the app shell for offline loading and uses a network-first strategy so updated files are not trapped behind a stale cache.</li><li>HTTPS or localhost is required for installability and Service Worker registration.</li></ul>
+<h2 id="6-publishing-rules">6. Publishing rules</h2>
+<ul><li>Source rules live in <code>docs/rules/</code>.</li><li>GitHub Pages publishes the readable rules site from those source files.</li><li>The project README links to the published rules.</li><li>Updating the source rules and publishing again updates the Pages content.</li></ul>
+<h2 id="7-user-workflow">7. User workflow</h2>
+<ul><li>Paste a complete HTML fragment.</li><li>Click <strong>Analyze</strong>.</li><li>Inspect extracted text, images, and warnings.</li><li>Review the sanitized preview.</li><li>Click <strong>Copy Rich Text</strong>.</li><li>Paste into a rich-text destination.</li></ul>
+    </main>
+</body>
+</html>

@@ -1,0 +1,12 @@
+---
+description: HTML parsing, image resolution, and rich-text export rules
+alwaysApply: true
+---
+
+# Conversion rules
+
+- Parse pasted HTML with the DOM. Do not key conversion logic to source-site CSS class names.
+- Accept fragments and full documents.
+- Keep reading order for text and images.
+- Resolve images from `img`, `picture`, `srcset`, and lazy-load attributes such as `data-src`.
+- Copy sanitized HTML as `text/html` and a plain-text fallback as `text/plain`.

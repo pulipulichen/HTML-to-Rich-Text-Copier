@@ -1,0 +1,6 @@
+body { margin: 0; font-family: "Noto Sans TC", "Segoe UI", sans-serif; background: #f4f1ea; color: #1f2937; }
+header { display: flex; justify-content: space-between; padding: 16px 20px; background: #1d2c4d; }
+header a { color: #fff; }
+main { max-width: 800px; margin: 0 auto; padding: 24px 20px 48px; background: #fff; }
+h1, h2 { color: #1d2c4d; }
+code { background: #f3f4f6; padding: 0 4px; }

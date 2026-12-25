@@ -1,32 +1,85 @@
+[English](./README.md) | [繁體中文](./README_zh_tw.md)
+
 # HTML-to-Rich-Text-Copier
 
-A lightweight web tool that converts an HTML fragment into clipboard-ready rich text.
+A browser tool that converts a pasted HTML fragment into clipboard-ready rich text. Paste HTML, analyze extracted text and images, preview the sanitized result, and copy it into editors such as Google Docs or email.
 
-## Overview
+- **Live site**: [https://pulipulichen.github.io/HTML-to-Rich-Text-Copier/](https://pulipulichen.github.io/HTML-to-Rich-Text-Copier/)
+- **Project rules**: [https://pulipulichen.github.io/HTML-to-Rich-Text-Copier/rules/](https://pulipulichen.github.io/HTML-to-Rich-Text-Copier/rules/)
+- **Repository**: [https://github.com/pulipulichen/HTML-to-Rich-Text-Copier](https://github.com/pulipulichen/HTML-to-Rich-Text-Copier)
 
-HTML-to-Rich-Text-Copier helps you reuse content from HTML pages in editors and documents without manually rebuilding the formatting. Paste an HTML snippet into the tool, extract its readable text and images, and copy the result to the clipboard as rich text.
+## Features
 
-The project is intended for situations where you have HTML source code but want to paste its content into another application while retaining useful formatting and embedded images.
+- Paste a complete HTML fragment or document without uploading a file
+- DOM-based parsing that does not depend on source-site CSS class names
+- Text extraction in reading order, including headings, paragraphs, lists, and tables
+- Image detection for `img` and `picture` / `srcset`, including lazy-load attributes such as `data-src`
+- Sanitized preview isolated from the application UI
+- **Copy Rich Text** writes `text/html` and `text/plain` when the browser allows it
+- English and Traditional Chinese interface
+- Installable Progressive Web App
 
-## Basic usage
+## Usage
 
 1. Copy the HTML source you want to reuse.
-2. Paste the HTML into the tool.
-3. Convert or extract the content.
-4. Copy the generated rich text and paste it into your target application.
+2. Paste it into the input area.
+3. Click **Analyze** to extract text and images.
+4. Review the analysis list, warnings, and preview.
+5. Click **Copy Rich Text**.
+6. Paste into a rich-text destination.
 
-The exact formatting retained depends on the source HTML and the capabilities of the application receiving the pasted content.
-
-## Project goals
-
-- Make HTML content easier to reuse in rich-text editors and documents.
-- Preserve useful text formatting and images when copying.
-- Keep the workflow simple: paste HTML, convert, and copy.
+Remote image URLs may remain externally referenced. Some destination editors will not fetch or embed those images.
 
 ## Progressive Web App
 
-PWA support is planned. See [Issue #3](https://github.com/pulipulichen/HTML-to-Rich-Text-Copier/issues/3) for the implementation scope, including installability, app icons, offline behavior, and mobile experience.
+This project is an installable PWA.
 
-## Development
+- Icons are generated from [`assets/icon.png`](./assets/icon.png).
+- `manifest.json` provides the app name, standalone display mode, theme colors, and standard plus maskable icons.
+- `sw.js` caches the app shell so the interface can load offline after the first visit.
+- The Service Worker uses a network-first strategy and a versioned cache so updated files are not trapped behind a stale cache.
+- Installation requires HTTPS or localhost. Browser install prompts depend on platform support.
+- On desktop Chrome or Edge, use the install icon in the address bar or the browser menu.
+- On Android Chrome, use **Add to Home screen** or the install prompt.
 
-This README currently provides a basic project introduction. Development and build instructions will be added after the project's build and deployment workflow is documented.
+Core paste, analyze, preview, and copy features work the same in a browser tab and in the installed app.
+
+## Project rules
+
+Canonical rules are stored in [`docs/rules/`](./docs/rules/) and published to GitHub Pages:
+
+- English: [https://pulipulichen.github.io/HTML-to-Rich-Text-Copier/rules/](https://pulipulichen.github.io/HTML-to-Rich-Text-Copier/rules/)
+- Traditional Chinese: [https://pulipulichen.github.io/HTML-to-Rich-Text-Copier/rules/zh-tw.html](https://pulipulichen.github.io/HTML-to-Rich-Text-Copier/rules/zh-tw.html)
+
+Updating the markdown sources and publishing again updates the Pages content.
+
+## Tech stack
+
+- HTML, CSS, and vanilla JavaScript
+- Browser DOMParser and Clipboard APIs
+- Web App Manifest and Service Worker
+- Playwright E2E tests in Podman
+
+## Local development
+
+Serve the project root as static files, then open `http://localhost:8080`.
+
+```bash
+python3 -m http.server 8080
+```
+
+Rebuild the published rules pages after editing `docs/rules/`:
+
+```bash
+python3 scripts/build-rules.py
+```
+
+## E2E tests
+
+Requires Podman and `podman-compose`:
+
+```bash
+npm run start
+```
+
+This runs `podman compose up --build --exit-code-from test-runner`.
